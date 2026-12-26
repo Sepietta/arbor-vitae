@@ -1670,7 +1670,7 @@ const DATOS={clados:[
 ["Grus","género",1665],
 ["Rallidae","familia",1664],
 ["Fulica","género",1667],
-["Mirandornithes","clado",1612,"Flamencos y somormujos, hermanos inesperados que comparten varios rasgos del esqueleto y del huevo."],
+["Mirandornithes","clado",1612,"Flamencos y somormujos, grupos hermanos."],
 ["Phoenicopteriformes","orden",1669],
 ["Phoenicopteridae","familia",1670],
 ["Phoenicopterus","género",1671],
