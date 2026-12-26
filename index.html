@@ -240,6 +240,14 @@ h2{letter-spacing:.06em}dialog h2{font-variant:small-caps}
    En oscuro, la lámina negra de los radiolarios, con trazo de color hueso. Todo se dibuja a línea. */
 :root{--aguada:color-mix(in srgb,var(--c) 30%,var(--lam))}.med .mf{fill:color-mix(in srgb,var(--c) 15%,var(--lam))}.med .a path{fill:color-mix(in srgb,var(--c) 38%,var(--lam))}.med .mano .w{fill:color-mix(in srgb,var(--c) 38%,var(--lam))}.med .mano .h{stroke:color-mix(in srgb,var(--c) 38%,var(--lam))}.modo{--aguada:color-mix(in srgb,var(--c) 30%,var(--lam))}#fruto .d{--aguada:color-mix(in srgb,var(--sanguina) 30%,var(--lam))}.tr::before{background:repeating-linear-gradient(172deg,transparent 0 7px,color-mix(in srgb,var(--tinta) 55%,transparent) 7px 8px),var(--madera)}}
 .trat .tab{font:italic 1.05rem "IM Fell English",Georgia,serif;text-align:center;margin:0 0 .2em;color:var(--suave)}.trat.port{text-align:center}.trat.port h2{font-size:1.9rem}.trat .tsub{color:var(--suave);font-style:italic;text-align:center}.trat h3{text-align:left}#tr-autor{font:inherit;font-size:1.15rem;text-align:center;width:min(100%,22rem);padding:.35em .6em;border:0;border-bottom:1px solid var(--tinta);background:transparent;color:var(--tinta)}.tr-ind{list-style:none;padding:0;margin:.4em 0 1em;text-align:left}.tr-ind button{display:flex;gap:.9em;align-items:baseline;width:100%;text-align:left;padding:.4em .3em;border:0;border-bottom:1px dotted var(--linea);background:none;color:inherit;font:inherit;cursor:pointer}.tr-ind button>span:first-child{flex:0 0 5.2em;font-style:italic;color:var(--suave)}.tr-ind .dos{display:flex;flex-direction:column}.tr-nav{justify-content:space-between}.aut{font-variant:small-caps;letter-spacing:.02em}.etim{margin:.2em 0 .8em;padding-left:1.2em}.etim li{margin:.15em 0}
+#expl{position:fixed;inset:0;z-index:35;background:var(--papel)}#expl[hidden]{display:none}html.con-expl{overflow:hidden}
+#expl canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:0}#expl canvas:active{cursor:grabbing}
+.ex-cab{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px 26px;pointer-events:none;background:linear-gradient(var(--papel) 55%,transparent)}.ex-cab>*{pointer-events:auto}
+.ex-cab p{margin:0;line-height:1.15;pointer-events:none}.ex-cab b{display:block;font:400 21px var(--titulo);letter-spacing:.1em;text-transform:uppercase}.ex-cab span{font:italic 400 15px var(--fell);color:var(--suave)}
+.ex-pie{position:absolute;left:0;right:0;bottom:0;padding:30px 8px calc(10px + env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(transparent,var(--papel) 45%)}
+@media(max-width:479px){.ex-cab b{font-size:17px}.ex-cab span{font-size:14px}}
+.ex-ay{margin:0 4px 8px;text-align:center;font:italic 400 14px/1.25 var(--fell);color:var(--suave);transition:opacity .6s}#expl.visto .ex-ay{opacity:0}
+.ex-bot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.ex-bot button{pointer-events:auto;min-width:46px;padding-inline:11px}
 .cot{color:var(--suave);font-style:italic;font-size:.82em}.bib{padding-left:1.2em}.bib li{margin:.35em 0}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="tramado" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><path d="M0 6H26" stroke="var(--tinta)" stroke-width="6" opacity=".8"/></pattern><filter id="mano" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
@@ -265,6 +273,7 @@ h2{letter-spacing:.06em}dialog h2{font-variant:small-caps}
  <div class="ops">
   <div class="seg" role="group" aria-label="Tipo de partida"><button id="m-dia">Especie del día</button><button id="m-libre">Partida libre</button></div>
   <label class="sel" for="nivel">Nivel <select id="nivel"></select></label>
+  <button id="m-nueva" hidden>Nueva partida</button>
  </div>
 </header>
 <div id="mesa" class="ancho"><div id="caja" class="marco">
@@ -289,4 +298,5 @@ h2{letter-spacing:.06em}dialog h2{font-variant:small-caps}
 <script src="etim.js"></script>
 <script src="sonido.js"></script>
 <script src="juego.js"></script>
+<script src="arbol.js"></script>
 </body></html>
