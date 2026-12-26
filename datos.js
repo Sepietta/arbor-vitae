@@ -765,7 +765,7 @@ const DATOS={clados:[
 ["Fusarium","género",760],
 ["Ophiocordycipitaceae","familia",755],
 ["Ophiocordyceps","género",762],
-["Sordariomycetidae","subclase",754,"Peritecios de pared oscura, con paráfisis verdaderas entre los ascos."],
+["Sordariomycetidae","subclase",754,"Peritecios de color claro a oscuro, con ascos no amiloides o sin anillo apical."],
 ["Magnaporthales","orden",764],
 ["Pyriculariaceae","familia",765],
 ["Pyricularia","género",766],
