@@ -215,6 +215,7 @@ h2{letter-spacing:.06em}dialog h2{font-variant:small-caps}
 @supports(color:color-mix(in srgb,red,blue)){/* Lámina de historia natural del siglo XIX: papel envejecido, tinta sepia y aguadas apagadas.
    En oscuro, la lámina negra de los radiolarios, con trazo de color hueso. Todo se dibuja a línea. */
 :root{--aguada:color-mix(in srgb,var(--c) 30%,var(--lam))}.med .mf{fill:color-mix(in srgb,var(--c) 15%,var(--lam))}.med .a path{fill:color-mix(in srgb,var(--c) 38%,var(--lam))}.med .mano .w{fill:color-mix(in srgb,var(--c) 38%,var(--lam))}.med .mano .h{stroke:color-mix(in srgb,var(--c) 38%,var(--lam))}.modo{--aguada:color-mix(in srgb,var(--c) 30%,var(--lam))}#fruto .d{--aguada:color-mix(in srgb,var(--sanguina) 30%,var(--lam))}.tr::before{background:repeating-linear-gradient(172deg,transparent 0 7px,color-mix(in srgb,var(--tinta) 55%,transparent) 7px 8px),var(--madera)}}
+.trat .tab{font:italic 1.05rem "IM Fell English",Georgia,serif;text-align:center;margin:0 0 .2em;color:var(--suave)}.trat.port{text-align:center}.trat.port h2{font-size:1.9rem}.trat .tsub{color:var(--suave);font-style:italic;text-align:center}.trat h3{text-align:left}#tr-autor{font:inherit;font-size:1.15rem;text-align:center;width:min(100%,22rem);padding:.35em .6em;border:0;border-bottom:1px solid var(--tinta);background:transparent;color:var(--tinta)}.tr-ind{list-style:none;padding:0;margin:.4em 0 1em;text-align:left}.tr-ind button{display:flex;gap:.9em;align-items:baseline;width:100%;text-align:left;padding:.4em .3em;border:0;border-bottom:1px dotted var(--linea);background:none;color:inherit;font:inherit;cursor:pointer}.tr-ind button>span:first-child{flex:0 0 5.2em;font-style:italic;color:var(--suave)}.tr-ind .dos{display:flex;flex-direction:column}.tr-nav{justify-content:space-between}.aut{font-variant:small-caps;letter-spacing:.02em}.etim{margin:.2em 0 .8em;padding-left:1.2em}.etim li{margin:.15em 0}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="tramado" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><path d="M0 6H26" stroke="var(--tinta)" stroke-width="6" opacity=".8"/></pattern><filter id="mano" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <section id="menu">
@@ -228,14 +229,14 @@ h2{letter-spacing:.06em}dialog h2{font-variant:small-caps}
   </div>
   <div id="modos"></div>
   <div class="fila"><div class="seg" id="niveles" role="group" aria-label="Nivel"></div><p id="nivel-txt"></p></div>
-  <div class="pie"><button id="b-inv">Modo inverso</button><button data-v="como">Reglas</button><button data-v="est">Resultados</button><button data-v="crit">Criterios científicos</button></div>
+  <div class="pie"><button data-trat>Tu tratado</button><button id="b-inv">Modo inverso</button><button data-v="como">Reglas</button><button data-v="est">Resultados</button><button data-v="crit">Criterios científicos</button><button data-son aria-pressed="true">Sonido: sí</button><button data-amb>Ambiente: no</button></div>
   <p class="colofon">Taxonomia secundum NCBI, anno MMXXVI. Láminas de Ernst Haeckel, Anna Maria Hussey y Antoine Magnin.</p>
  </div>
 </section>
 <div id="juego" hidden>
 <header class="ancho">
  <div class="tit"><button id="b-menu" aria-label="Volver al menú">← Menú</button><div><h1 id="t-modo"></h1><small id="t-lat"></small></div></div>
- <nav><button data-v="como">Reglas</button><button data-v="est">Resultados</button><button data-v="crit">Criterios</button></nav>
+ <nav><button data-trat>Tratado</button><button data-v="como">Reglas</button><button data-v="est">Resultados</button><button data-v="crit">Criterios</button><button data-son aria-pressed="true">Sonido: sí</button></nav>
  <div class="ops">
   <div class="seg" role="group" aria-label="Tipo de partida"><button id="m-dia">Especie del día</button><button id="m-libre">Partida libre</button></div>
   <label class="sel" for="nivel">Nivel <select id="nivel"></select></label>
@@ -260,5 +261,7 @@ h2{letter-spacing:.06em}dialog h2{font-variant:small-caps}
 <script src="edades.js"></script>
 <script src="fotosg.js"></script>
 <script src="grabado.js"></script>
+<script src="etim.js"></script>
+<script src="sonido.js"></script>
 <script src="juego.js"></script>
 </body></html>
