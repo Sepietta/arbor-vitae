@@ -124,13 +124,18 @@ const arbolHTML=()=>{
  return rot+orla+`<div class="clad">${fruto}<ol class="tr">`+filas.map((c,i)=>{const hs=nudos.get(c);return`<li class="nd${i===0&&!P.fin?' ult':''}${sabidos.has(c)?'':' oc'}"><div class="cab"><button class="pl" data-c="${c}">${discoClado(c)}<span>${latin(c)}<small>${esc(C[c][1])}${pistas.has(c)?', pista':''}${sabidos.has(c)?'':', sin descubrir'}${filas[i+1]!==undefined?`, dentro de ${latin(filas[i+1])}`:''}${edad(c)!==undefined&&!oculto(c)?`<em class="ed">${ma(edad(c))}</em>`:''}</small></span></button>${glosa(c,i===0&&!P.fin)}</div>${hs.length?`<ul class="cl">${ramaHTML(c,hs,num)}</ul>`:''}</li>`}).join('')+'</ol></div>'};
 const trazar=()=>{};
 // ---------- pantalla de partida ----------
+// móvil: con el teclado abierto el panel fijo se queda en el buscador solo, y al elegir especie se cierra el teclado y la vista va a la rama nueva
+const estrecho=()=>matchMedia('(max-width:639px)').matches,tactil=()=>estrecho()||matchMedia('(pointer:coarse)').matches;
+const altoLista=()=>{const v=self.visualViewport,r=$('entra').getBoundingClientRect();document.documentElement.style.setProperty('--alto-lista',Math.max(120,Math.round((v?v.height+v.offsetTop:innerHeight)-r.bottom-14))+'px')};
+const aRama=()=>{const e=document.querySelector('#arbol .nueva .hoja')||document.querySelector('#arbol .nd.ult .pl');if(!e)return;const m=$('mesa').getBoundingClientRect().bottom,r=e.getBoundingClientRect(),v=self.visualViewport?.height||innerHeight;
+ scrollBy({top:r.top+r.height/2-(m+(v-m)/2),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const pinta=mover=>{
  const n=nv(),q=Math.max(0,n.max-gastado());
  $('t-modo').textContent=M.n;$('t-lat').textContent=M.lat;
  $('m-dia').setAttribute('aria-pressed',tipo==='dia');$('m-libre').setAttribute('aria-pressed',tipo==='libre');
  $('nivel').value=P.nivel;$('nivel').disabled=tipo==='dia'&&P.jug.length>0&&!P.fin;
- $('entra').disabled=!!P.fin;$('entra').placeholder=P.fin?'Partida terminada':n.latin?'Nombre científico…':'Nombre común o científico…';
- $('b-pista').hidden=!n.pistas||!!P.fin;$('b-pista').disabled=!puedePista();$('b-pista').innerHTML=`Pedir pista<small>cuesta ${COSTE} intentos</small>`;
+ $('entra').disabled=!!P.fin;$('entra').placeholder=P.fin?'Partida terminada':n.latin?'Nombre científico…':estrecho()?(innerWidth<380?'Una especie…':'Escribe una especie…'):'Nombre común o científico…';
+ $('b-pista').hidden=!n.pistas||!!P.fin;$('b-pista').disabled=!puedePista();$('b-pista').innerHTML=`<span class="lg">Pedir pista</span><span class="ct" aria-hidden="true">Pista</span><small>cuesta ${COSTE} intentos</small>`;
  let h='',m=M.raiz,prim=true;P.jug.forEach(j=>{if(j.p){h+='<span class="p"></span>'.repeat(COSTE);m=cp(j.p);return}const k=porId.get(j),c=k===meta()?null:comun(k,meta());const sube=c===null||(prim?fondo(c)>=fondo(m):fondo(c)>fondo(m));if(c!==null&&fondo(c)>fondo(m))m=c;prim=false;h+=`<span class="${sube?'m':'g'}"></span>`});
  $('puntos').innerHTML=h+'<span></span>'.repeat(q);$('puntos').setAttribute('aria-label',`Quedan ${q} de ${n.max} intentos`);
  const quedan=q===1?'Queda 1 intento.':`Quedan ${q} intentos.`,b=mejor();
@@ -138,6 +143,7 @@ const pinta=mover=>{
  const sab=[...new Set([M.raiz,...P.jug.map(j=>j.p?cp(j.p):porId.get(j)===meta()?M.raiz:comun(porId.get(j),meta()))])].sort((x,y)=>fondo(x)-fondo(y));
  $('camino').innerHTML='<li class="et">Lo que sabes:</li>'+sab.map(i=>`<li><button data-c="${i}">${latin(i)}</button></li>`).join('')+(P.fin?`<li><i>${esc(E[meta()][0])}</i></li>`:'<li class="inc">especie oculta</li>');
  const ver=n.notas&&!P.fin&&P.jug.length&&C[b][3];$('nota').hidden=!ver;if(ver)$('nota').innerHTML=`${discoClado(b)}<span><b>${latin(b)}</b> <i>(${esc(C[b][1])})</i>. ${esc(C[b][3])}</span>`;
+ $('msg').classList.remove('todo');$('camino').scrollLeft=1e5;
  $('mesa').style.position=P.fin?'static':'';
  $('arbol').innerHTML=arbolHTML();
  final();trazar();
@@ -155,7 +161,7 @@ const final=()=>{const F=$('final');F.hidden=!P.fin;if(!P.fin)return;const k=met
   const txt=`Arbor vitae, ${M.n.toLowerCase()} ${tipo==='dia'?'n.º '+(P.dia+1):'(partida libre)'}, nivel ${nv().n}\n${t} ${P.fin==='gana'?gastado():'X'}/${nv().max}`;
   try{await navigator.clipboard.writeText(txt);b.textContent='Copiado'}catch{b.textContent='No se pudo copiar'}})};
 const abrir=()=>{const s=lee(clave(),null);P=valida(s,M)&&(tipo!=='dia'||s.dia===numDia())?s:nueva();aviso='';pinta()};
-const otra=()=>{aviso='';P=nueva();salva();pinta();scrollTo({top:0});$('entra').focus({preventScroll:true})};
+const otra=()=>{aviso='';P=nueva();salva();pinta();scrollTo({top:0});if(!tactil())$('entra').focus({preventScroll:true})};
 const ponTipo=t=>{if(tipo===t)return;tipo=t;guarda('tipo',t);abrir();scrollTo({top:0})};
 
 // ---------- menú y navegación ----------
@@ -187,13 +193,17 @@ const buscar=t=>{const q=llano(t);if(q.length<2)return[];const pal=q.split(' '),
   const ini=o.lat.some(x=>x.startsWith(q))||(o.nom&&!nv().latin&&(' '+o.es).includes(' '+q));
   const ex=!nv().latin&&vulgar(o.k).split(',').some(x=>llano(x)===q)||o.lat.includes(q);return[(ex?0:ini&&o.es.startsWith(q)?1:ini?2:3)+(o.nom?0:.5),o.k]}).filter(Boolean).sort((a,b)=>a[0]-b[0]||E[a[1]][0].localeCompare(E[b[1]][0])).slice(0,40).map(x=>x[1])};
 const fuera=t=>{const q=llano(t),o=indice.find(o=>!M.esp.includes(o.k)&&(o.lat.includes(q)||(!nv().latin&&vulgar(o.k).split(',').some(x=>llano(x)===q))));return o?`${esc(llamar(o.k)[0].toUpperCase()+llamar(o.k).slice(1))} no pertenece a ${esc(M.lat)}. Está en otro modo.`:'Esa especie no está en el catálogo. Prueba con una emparentada.'};
-const lista=()=>{const L=$('lista'),t=$('entra').value;op=buscar(t);sel=op.findIndex(k=>!P.jug.includes(E[k][3]));L.hidden=llano(t).length<2;$('entra').setAttribute('aria-expanded',!L.hidden);
+const lista=()=>{const L=$('lista'),t=$('entra').value;altoLista();op=buscar(t);sel=op.findIndex(k=>!P.jug.includes(E[k][3]));L.hidden=llano(t).length<2;$('entra').setAttribute('aria-expanded',!L.hidden);
  L.innerHTML=op.length?op.map((k,i)=>`<li role="option" id="op${i}" data-i="${i}" aria-selected="${i===sel}" aria-disabled="${P.jug.includes(E[k][3])}">${disco(k)}<span class="dos">${nv().latin?`<i>${esc(E[k][0])}</i>`:dosNombres(k)}${E[k][4]?`<small>sin. <i>${esc(E[k][4])}</i></small>`:''}</span></li>`).join(''):`<li aria-disabled="true">${fuera(t)}</li>`;marca()};
 const marca=()=>{[...$('lista').children].forEach((l,i)=>l.setAttribute('aria-selected',i===sel));$('entra').setAttribute('aria-activedescendant',sel>=0?'op'+sel:'');$('op'+sel)?.scrollIntoView({block:'nearest'})};
 const cerrar=()=>{$('lista').hidden=true;$('entra').setAttribute('aria-expanded',false)};
-const elegir=i=>{const k=op[i];if(k===undefined||P.jug.includes(E[k][3]))return;$('entra').value='';cerrar();probar(k)};
+const elegir=i=>{const k=op[i];if(k===undefined||P.jug.includes(E[k][3]))return;$('entra').value='';cerrar();if(tactil())$('entra').blur();probar(k);if(tactil()&&!P.fin)setTimeout(aRama,450)};
 $('entra').addEventListener('input',lista);
-$('entra').addEventListener('focus',()=>{if($('entra').value)lista()});
+$('entra').addEventListener('focus',()=>{document.body.classList.add('escribe');if(tactil()){const y=$('mesa').getBoundingClientRect().top;if(y>1)scrollBy({top:y})}altoLista();if($('entra').value)lista()});
+$('entra').addEventListener('blur',()=>document.body.classList.remove('escribe'));
+// el botón «atrás» de Android cierra el teclado sin quitar el foco: se detecta por la altura visible y se devuelve el panel completo
+let vMax=0,tecl=false;self.visualViewport?.addEventListener('resize',()=>{const v=visualViewport;vMax=Math.max(vMax,v.height);const ab=v.height<vMax*.78;if(document.activeElement===$('entra')){if(tecl&&!ab&&tactil())$('entra').blur();else altoLista()}tecl=ab});
+$('msg').addEventListener('click',()=>$('msg').classList.toggle('todo'));
 $('entra').addEventListener('keydown',e=>{if(e.key==='Escape')return cerrar();if($('lista').hidden)return;
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+op.length)%(op.length||1);marca()}
  if(e.key==='Enter'){e.preventDefault();elegir(sel)}});

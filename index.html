@@ -150,7 +150,7 @@ dialog form{float:right;margin:-8px -8px 6px 10px}dialog p,dialog li{max-width:6
 .hoja,#fruto.fin{cursor:pointer}.hoja:hover b{text-decoration:underline;text-decoration-color:var(--sanguina);text-underline-offset:3px}
 .cua{display:flex;flex-wrap:wrap;gap:6px}.cua button{min-height:30px;padding:1px 9px;font-size:15px;box-shadow:none}
 .inv-car{font:italic 400 21px/1.35 var(--fell);border-left:3px solid var(--sanguina);padding:4px 0 4px 14px;margin:14px 0}.inv-f input{width:100%;box-sizing:border-box}#inv-l{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}#inv-l button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;min-height:48px;padding:3px 10px;box-shadow:none}#inv-l .dos i,#inv-l .dos span{color:var(--suave);margin-left:8px}#inv-l b{font-weight:700}
-#b-pista{line-height:1.05;padding-block:4px}#b-pista small{display:block;font:italic 400 13px var(--fell);letter-spacing:0;text-transform:none;opacity:.8}
+#b-pista{line-height:1.05;padding-block:4px}#b-pista .ct{display:none}#b-pista small{display:block;font:italic 400 13px var(--fell);letter-spacing:0;text-transform:none;opacity:.8}
 .ed{display:block;font:400 14px var(--titulo);font-style:normal;letter-spacing:.06em}
 .disco.fo{border-radius:50%;background-color:var(--madera);overflow:hidden;filter:sepia(.7) contrast(1.08) saturate(.85);border:2px solid var(--tinta);box-shadow:0 0 0 2px var(--lam),0 0 0 3px var(--tinta);box-sizing:border-box}.hoja .disco.fo{width:54px;height:54px;margin:3px}
 .emb.lam{display:block;aspect-ratio:3/4;background-size:cover;background-position:center;border:1px solid var(--tinta);outline:1px solid var(--linea);outline-offset:3px;margin:6px 0 12px}.friso{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:6px 4px 22px}.friso span{aspect-ratio:1/.62;background-size:cover;background-position:center;border:1px solid var(--tinta);outline:1px solid var(--linea);outline-offset:2px}
@@ -200,8 +200,13 @@ h2{letter-spacing:.06em}dialog h2{font-variant:small-caps}
  header nav{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}header nav button{grid-column:span 2;padding-inline:4px;font-size:15px;letter-spacing:.03em;white-space:nowrap}header nav button:nth-child(n+4){grid-column:span 3}
  .seg{flex:1 1 100%}.seg button{flex:1 1 auto;padding-inline:5px;white-space:nowrap;font-size:15px;letter-spacing:.02em}
  .ficha{grid-template-columns:minmax(0,1fr);gap:0}.ficha dd{margin-bottom:9px}.ficha dd:last-child{margin-bottom:0}
- #caja{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;position:relative;padding:12px}#fila,#marca{display:contents}
- #entra{grid-column:1/-1}#lista{top:66px;left:12px;right:12px}#puntos{grid-column:1}#b-pista{grid-column:2;grid-row:2;padding-inline:10px}#msg{grid-column:1/-1}#caja .camino{grid-column:1/-1;margin-top:0}
+ #mesa{padding-block:6px}#caja{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;align-items:center;position:relative;padding:8px 10px}#fila,#marca{display:contents}
+ #entra{min-height:44px;padding-inline:10px}#caja:has(#b-pista[hidden]) #entra{grid-column:1/-1}#lista{top:56px;left:10px;right:10px;max-height:var(--alto-lista,min(380px,52vh))}
+ #b-pista{min-height:44px;padding:2px 9px;font-size:15px}#b-pista .lg{display:none}#b-pista .ct{display:inline}#b-pista small{font-size:12px}
+ #puntos{grid-column:1/-1;gap:3px}#puntos span{width:9px;height:9px}
+ #msg{grid-column:1/-1;font-size:14.5px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#msg.todo{display:block}
+ #caja .camino{grid-column:1/-1;margin-top:0;padding-top:5px;font-size:14px;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:none}#caja .camino::-webkit-scrollbar{display:none}#caja .camino li{flex:none}#caja .camino .et{font-size:14px}
+ body.escribe #puntos,body.escribe #msg,body.escribe #caja .camino,body.escribe #b-pista{display:none}body.escribe #entra{grid-column:1/-1}
  #arbol{padding:52px 8px 70px}.clad{padding-left:26px}
  #fruto{margin-left:-41px;gap:8px}#fruto .d{width:82px;height:82px;font-size:28px}#fruto b{font-size:20px}
  .tr::before{left:-7px;width:12px}.tr::after{left:-26px;width:110px}
