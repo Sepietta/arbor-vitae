@@ -3,6 +3,12 @@
 <title>Arbor vitae</title>
 <meta name="description" content="Juego de adivinar la especie oculta en el árbol de la vida. En el menú se elige un modo: bacterias y arqueas, plantas, animales con sus parientes unicelulares, hongos o el árbol completo. Cada intento revela en latín el grupo taxonómico más próximo compartido con la especie oculta, con su descripción y sinapomorfía en español, y un árbol crece hacia arriba. Todo está dibujado como una lámina de historia natural del siglo XIX, al estilo de los grabados de Haeckel. Tiene especie diaria, partida libre, tres niveles y pistas. Es un juego de taxonomía al estilo de Metazooa.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e7dcc2" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#060708" media="(prefers-color-scheme:dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="iconos/icon-192.png">
+<link rel="apple-touch-icon" href="iconos/icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 /* Lámina de historia natural del siglo XIX: papel envejecido, tinta sepia y aguadas apagadas.
@@ -114,7 +120,10 @@ main{flex:1;display:flex;flex-direction:column;padding-bottom:20px}
 .nd.oc .pl{background:var(--papel);border-style:dashed}
 .gl{margin:0;max-width:46ch;font-size:15px;line-height:1.3;color:var(--suave)}.gl b{color:var(--sanguina);font-weight:700}
 .gr{min-width:0;align-self:center}.rep{display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px;margin:7px 0 0}.rep>span:first-child{font:italic 400 14px var(--fell);color:var(--suave);margin-right:3px}
-.re{cursor:pointer;border-radius:50%;display:block}.nd .rep .disco{width:46px;height:46px}.re:hover .disco,.re:focus-visible .disco{filter:none}.re:focus-visible{outline:2px solid var(--sanguina);outline-offset:2px}
+.col{display:flex;padding:0;min-height:0;border:2px solid var(--tinta);border-radius:2px;background:var(--madera);box-shadow:0 0 0 2px var(--lam),0 0 0 3px var(--tinta);overflow:hidden;filter:sepia(.7) contrast(1.08) saturate(.85)}.col:hover,.col:focus-visible{filter:none}
+.col .ce{display:block;width:46px;height:46px;overflow:hidden}.col .ce+.ce{border-left:1px solid var(--lam)}.nd .col .disco{width:100%;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;filter:none}
+.colg{display:grid;grid-template-columns:1fr 1fr;gap:3px;max-width:460px;margin:8px 0 6px;padding:3px;border:1px solid var(--tinta);outline:1px solid var(--linea);outline-offset:3px;background:var(--lam)}.colg.n1{grid-template-columns:1fr;max-width:300px}.colg.n3 .ce:first-child{grid-column:1/-1;aspect-ratio:2/1}
+.colg .ce{display:block;aspect-ratio:1;overflow:hidden;background:var(--madera)}.colg .ce>span{display:block;background-repeat:no-repeat}
 .reps{list-style:none;margin:8px 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 14px}.reps li{display:flex;align-items:center;gap:9px;cursor:pointer;line-height:1.15}.reps .disco{width:54px;height:54px}.reps .dos{min-width:0;overflow-wrap:anywhere}.reps i,.reps .dos>span{font-size:15px;color:var(--suave)}.reps li:focus-visible{outline:2px solid var(--sanguina);outline-offset:3px}
 .cl{list-style:none;margin:0 0 0 27px;padding:6px 0 0}
 .cl .cl{margin-left:20px;padding-top:2px}
@@ -222,7 +231,7 @@ h2{letter-spacing:.06em}dialog h2{font-variant:small-caps}
  .cl{margin-left:14px}.cl .cl{margin-left:6px}.cl li{padding-left:22px}.cl li::after{width:19px}.sub{font-size:16px}
  .rot.t1{left:14px}.rot.t2{right:14px}
 }
-@media(max-width:379px){.rep>span:first-child{flex-basis:100%}.nd .rep .disco{width:42px;height:42px}.cl{margin-left:10px}.cl .cl{margin-left:0}.cl li{padding-left:16px}.cl li::after{width:13px}.hoja .disco{width:40px;height:40px}.cl li{--y:25px}.cl li.g{--y:23px}.sub{font-size:15px;letter-spacing:.03em}.cl .cl li{padding-left:12px}.cl .cl li::after{width:9px}.cl .cl .cl .hoja .disco{width:32px;height:32px}.cl .cl .cl .hoja{font-size:15px}.hoja .dos{hyphens:auto}.hoja{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 9px}.hoja .disco{grid-row:1/3}.hoja .dos{align-self:end}.hoja .n{grid-column:2;align-self:start}}
+@media(max-width:379px){.rep>span:first-child{flex-basis:100%}.col .ce{width:42px;height:42px}.cl{margin-left:10px}.cl .cl{margin-left:0}.cl li{padding-left:16px}.cl li::after{width:13px}.hoja .disco{width:40px;height:40px}.cl li{--y:25px}.cl li.g{--y:23px}.sub{font-size:15px;letter-spacing:.03em}.cl .cl li{padding-left:12px}.cl .cl li::after{width:9px}.cl .cl .cl .hoja .disco{width:32px;height:32px}.cl .cl .cl .hoja{font-size:15px}.hoja .dos{hyphens:auto}.hoja{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 9px}.hoja .disco{grid-row:1/3}.hoja .dos{align-self:end}.hoja .n{grid-column:2;align-self:start}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.traza{stroke-dashoffset:0}}
 
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--papel:#060708;--lam:#101315;--tinta:#ece2c8;--suave:#b3a990;--linea:#4d493d;--sanguina:#e59479;--madera:#26221b;--verde:#2f3a24;--c-Metazoa:#d98a6e;--c-Viridiplantae:#a9b56e;--c-Fungi:#d9b560;--c-Bacteria:#7fb3b8;--c-Archaea:#c08fb4;--c-otros:#9db0c6}}
@@ -245,7 +254,7 @@ h2{letter-spacing:.06em}dialog h2{font-variant:small-caps}
   </div>
   <div id="modos"></div>
   <div class="fila"><div class="seg" id="niveles" role="group" aria-label="Nivel"></div><p id="nivel-txt"></p></div>
-  <div class="pie"><button data-trat>Tu tratado</button><button id="b-inv">Modo inverso</button><button data-v="como">Reglas</button><button data-v="est">Resultados</button><button data-v="crit">Criterios científicos</button><button data-v="bib">Bibliografía</button><button data-son aria-pressed="true">Sonido: sí</button><button data-amb>Ambiente: selva</button></div>
+  <div class="pie"><button data-trat>Tu tratado</button><button id="b-inv">Modo inverso</button><button data-v="como">Reglas</button><button data-v="est">Resultados</button><button data-v="crit">Criterios científicos</button><button data-v="bib">Bibliografía</button><button data-inst hidden>Instalar aplicación</button><button data-son aria-pressed="true">Sonido: sí</button><button data-amb>Ambiente: selva</button></div>
   <p class="colofon">Taxonomia secundum NCBI, anno MMXXVI. Láminas de Ernst Haeckel, Anna Maria Hussey y Antoine Magnin.</p>
  </div>
 </section>
