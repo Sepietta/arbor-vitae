@@ -272,7 +272,9 @@ const ficha=i=>{const s=[];for(let j=i;j>=0;j=C[j][2])s.unshift(j);const ver=!P|
 // Ficha de una especie ya puesta: hábitat, distribución y estado de conservación
 const UICN={EX:['Extinta','ex'],EW:['Extinta en estado silvestre','ex'],CR:['En peligro crítico','cr'],EN:['En peligro','en'],VU:['Vulnerable','vu'],NT:['Casi amenazada','nt'],LC:['Preocupación menor','lc'],DD:['Datos insuficientes','dd'],NE:['No evaluada','dd']};
 const fotoEsp=k=>{const f=typeof FOTOS!=='undefined'&&FOTOS[E[k][3]],g=typeof FG!=='undefined'&&FG[E[k][3]];if(!f||!g)return'';
- return`<figure class="foto"><div role="img" aria-label="Fotografía de ${esc(E[k][0])}" style="${celdaG(g)};aspect-ratio:${g[0]}/${g[1]};max-width:min(${g[0]}px,calc(70vh*${(g[0]/g[1]).toFixed(3)}))"></div><figcaption>Foto: ${esc(f[2])}, ${esc(f[3])}, vía <a href="https://commons.wikimedia.org/wiki/${encodeURI(f[4])}" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>`};
+ return`<figure class="foto"><div role="img" aria-label="${esFos(k)?'Imagen':'Fotografía'} de ${esc(f[5]||E[k][0])}" style="${celdaG(g)};aspect-ratio:${g[0]}/${g[1]};max-width:min(${g[0]}px,calc(70vh*${(g[0]/g[1]).toFixed(3)}))"></div><figcaption>${f[5]?`Ejemplar de ${bino(f[5])}${f[5].endsWith('.')?'':'.'} `:''}${esFos(k)?'Imagen':'Foto'}: ${esc(f[2])}, ${esc(f[3])}, vía <a href="https://commons.wikimedia.org/wiki/${encodeURI(f[4])}" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>`};
+// Nombre científico en cursiva, con «sp.» en redonda
+const bino=n=>/ sp\.$/.test(n)?`<i>${esc(n.slice(0,-4))}</i> sp.`:`<i>${esc(n)}</i>`;
 // Edades de los fósiles: millones de años, o años si es menos de un millón
 const anios=x=>x>=1?String(x).replace('.',',')+' millones de años':Math.round(x*1e6).toLocaleString('es-ES').replace(/\s/g,' ')+' años';
 const entre=(a,b)=>a>=1&&b>=1?`entre ${String(a).replace('.',',')} y ${anios(b)}`:`entre ${anios(a)} y ${anios(b)}`;
